@@ -1,0 +1,62 @@
+{
+  "jasper": {
+    "name": "Jasper AI",
+    "badge": "30% Recurring Affiliate",
+    "pricing": "Mulai $39/bln",
+    "url": "https://www.jasper.ai/?via=YOUR_AFFILIATE_ID",
+    "summary_id": "AI copywriting kelas marketing untuk tim konten, blog SEO, dan kampanye brand.",
+    "summary_en": "Marketing-focused AI writing platform built for SEO teams, blogs, and brand campaigns.",
+    "cta_id": "Coba Jasper AI →",
+    "cta_en": "Try Jasper AI →"
+  },
+  "copyai": {
+    "name": "Copy.ai",
+    "badge": "45% Recurring Affiliate",
+    "pricing": "Free Plan / $49/bln",
+    "url": "https://www.copy.ai/?via=YOUR_AFFILIATE_ID",
+    "summary_id": "Workflow otomatis berbasis AI untuk konten marketing, sales email, dan riset pasar.",
+    "summary_en": "GTM AI workflow platform for automated marketing copy, sales outreach, and content ops.",
+    "cta_id": "Coba Copy.ai Gratis →",
+    "cta_en": "Start Free on Copy.ai →"
+  },
+  "canva": {
+    "name": "Canva Pro",
+    "badge": "Best AI Design",
+    "pricing": "Free / Pro",
+    "url": "https://www.canva.com/?via=YOUR_AFFILIATE_ID",
+    "summary_id": "Desain grafis & AI Magic Studio untuk thumbnail YouTube, poster, dan konten media sosial.",
+    "summary_en": "All-in-one visual design suite with AI Magic Studio for thumbnails, decks, and social posts.",
+    "cta_id": "Coba Canva Pro →",
+    "cta_en": "Try Canva Pro →"
+  },
+  "notion": {
+    "name": "Notion AI",
+    "badge": "Top Productivity",
+    "pricing": "Free / Plus",
+    "url": "https://affiliate.notion.so/YOUR_AFFILIATE_ID",
+    "summary_id": "Workspace catatan, manajemen proyek, dan asisten AI terintegrasi untuk kreator & tim.",
+    "summary_en": "Connected workspace for docs, project wikis, and built-in AI assistance for solo builders and teams.",
+    "cta_id": "Coba Notion AI →",
+    "cta_en": "Try Notion AI →"
+  },
+  "hostinger": {
+    "name": "Hostinger",
+    "badge": "Up to 60% Affiliate",
+    "pricing": "Mulai $2.99/bln",
+    "url": "https://www.hostinger.com/?REFERRALCODE=YOUR_AFFILIATE_ID",
+    "summary_id": "Hosting cepat dan terjangkau dengan AI website builder untuk blog dan proyek online.",
+    "summary_en": "Fast, budget-friendly web hosting with built-in AI website builder for creators and blogs.",
+    "cta_id": "Lihat Promo Hostinger →",
+    "cta_en": "Get Hostinger Deal →"
+  },
+  "elevenlabs": {
+    "name": "ElevenLabs",
+    "badge": "Best AI Voice",
+    "pricing": "Free / $5/bln",
+    "url": "https://try.elevenlabs.io/YOUR_AFFILIATE_ID",
+    "summary_id": "Generator suara AI paling realistis untuk YouTube faceless, dubbing, dan podcast.",
+    "summary_en": "Ultra-realistic AI voice synthesis and dubbing for YouTube channels, podcasts, and videos.",
+    "cta_id": "Coba ElevenLabs →",
+    "cta_en": "Try ElevenLabs →"
+  }
+}

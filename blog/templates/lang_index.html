@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hub-header">
+  <div class="container">
+    <span class="hero-badge">{{ '🇮🇩 Bahasa Indonesia' if lang == 'id' else '🌐 English Edition' }}</span>
+    <h1>{{ 'Artikel AI Tools & Teknologi (Indonesia)' if lang == 'id' else 'AI Tools Reviews, Guides & Tutorials (English)' }}</h1>
+    <p>{{ 'Panduan lengkap, perbandingan jujur, dan tutorial praktis memanfaatkan AI untuk produktivitas & penghasilan.' if lang == 'id' else 'In-depth reviews, head-to-head comparisons, and step-by-step guides to master modern AI tools.' }}</p>
+
+    <div class="filter-pills" id="category-filter">
+      <button class="pill active" data-category="all">{{ 'Semua' if lang == 'id' else 'All' }} ({{ posts|length }})</button>
+      {% for cat in categories %}
+      <button class="pill" data-category="{{ cat|lower }}">{{ cat }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="post-grid" id="posts-grid">
+      {% for post in posts %}
+      <article class="post-card" data-lang="{{ post.lang }}" data-category="{{ post.category|lower }}">
+        <a href="{{ post.slug }}.html" class="post-thumb-link">
+          <img src="{{ root_prefix }}{{ post.thumbnail }}" alt="{{ post.title }}" class="post-thumb" loading="lazy" width="600" height="315">
+          <span class="lang-tag lang-{{ post.lang }}">{{ post.lang|upper }}</span>
+        </a>
+        <div class="post-card-body">
+          <div class="post-meta">
+            <span class="category-badge">{{ post.category }}</span>
+            <span>{{ post.date }}</span>
+            <span>• {{ post.reading_time }} {{ 'menit' if lang == 'id' else 'min' }}</span>
+          </div>
+          <h3 class="post-card-title">
+            <a href="{{ post.slug }}.html">{{ post.title }}</a>
+          </h3>
+          <p class="post-excerpt">{{ post.description }}</p>
+          <a href="{{ post.slug }}.html" class="read-more">
+            {{ 'Baca selengkapnya →' if lang == 'id' else 'Read article →' }}
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

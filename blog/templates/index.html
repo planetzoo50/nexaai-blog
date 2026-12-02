@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="hero-badge">🤖 AI Tools • Reviews • Tutorials • Bilingual (ID &amp; EN)</span>
+    <h1 class="hero-title">{{ site.hero_title }}</h1>
+    <p class="hero-subtitle">{{ site.hero_subtitle }}</p>
+    <div class="hero-cta">
+      <a href="{{ root_prefix }}id/index.html" class="btn btn-primary">🇮🇩 Baca Artikel Indonesia ({{ id_posts|length }})</a>
+      <a href="{{ root_prefix }}en/index.html" class="btn btn-secondary">🌐 Read English Articles ({{ en_posts|length }})</a>
+    </div>
+  </div>
+</section>
+
+{% if site.adsense_client_id %}
+<div class="container ad-container">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{{ site.adsense_client_id }}" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+{% endif %}
+
+{% if featured_posts %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>🔥 Pilihan Utama / Featured Guides</h2>
+      <div class="filter-pills" id="lang-filter">
+        <button class="pill active" data-filter="all">Semua ({{ all_posts|length }})</button>
+        <button class="pill" data-filter="id">🇮🇩 Indonesia ({{ id_posts|length }})</button>
+        <button class="pill" data-filter="en">🌐 English ({{ en_posts|length }})</button>
+      </div>
+    </div>
+
+    <div class="post-grid" id="posts-grid">
+      {% for post in all_posts %}
+      <article class="post-card" data-lang="{{ post.lang }}" data-category="{{ post.category|lower }}">
+        <a href="{{ root_prefix }}{{ post.lang }}/{{ post.slug }}.html" class="post-thumb-link">
+          <img src="{{ root_prefix }}{{ post.thumbnail }}" alt="{{ post.title }}" class="post-thumb" loading="lazy" width="600" height="315">
+          <span class="lang-tag lang-{{ post.lang }}">{{ post.lang|upper }}</span>
+        </a>
+        <div class="post-card-body">
+          <div class="post-meta">
+            <span class="category-badge">{{ post.category }}</span>
+            <span>{{ post.date }}</span>
+            <span>• {{ post.reading_time }} min</span>
+          </div>
+          <h3 class="post-card-title">
+            <a href="{{ root_prefix }}{{ post.lang }}/{{ post.slug }}.html">{{ post.title }}</a>
+          </h3>
+          <p class="post-excerpt">{{ post.description }}</p>
+          <a href="{{ root_prefix }}{{ post.lang }}/{{ post.slug }}.html" class="read-more">
+            {{ 'Baca selengkapnya →' if post.lang == 'id' else 'Read article →' }}
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>🏆 Recommended AI Tools</h2>
+      <a href="{{ root_prefix }}affiliate-disclosure.html" class="subtle-link">Affiliate Disclosure</a>
+    </div>
+    <div class="tools-grid">
+      {% for tool_key, tool in affiliates.items() %}
+      <div class="tool-card">
+        <div class="tool-header">
+          <h3>{{ tool.name }}</h3>
+          <span class="tool-badge">{{ tool.badge }}</span>
+        </div>
+        <p>{{ tool.summary_en }}</p>
+        <div class="tool-footer">
+          <span class="tool-price">{{ tool.pricing }}</span>
+          <a href="{{ tool.url }}" class="btn btn-sm btn-primary" target="_blank" rel="nofollow sponsored noopener">{{ tool.cta_en }}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

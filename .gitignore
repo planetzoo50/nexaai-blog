@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+blog/dist/
+blog/static/images/generated/
+social_queue/
+logs/
+.DS_Store
+Thumbs.db

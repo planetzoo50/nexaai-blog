@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="{{ lang|default('id') }}" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  {% if meta_keywords %}
+  <meta name="keywords" content="{{ meta_keywords }}">
+  {% endif %}
+  <meta name="author" content="{{ site.author.name }}">
+  <meta name="robots" content="{{ robots|default('index, follow') }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {% if alternate_urls %}
+    {% for alt_lang, alt_href in alternate_urls.items() %}
+  <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ alt_href }}">
+    {% endfor %}
+  {% endif %}
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="{{ og_type|default('website') }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:locale" content="{{ 'id_ID' if lang == 'id' else 'en_US' }}">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+
+  <!-- RSS Feeds -->
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} (ID)" href="{{ root_prefix }}rss-id.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} (EN)" href="{{ root_prefix }}rss-en.xml">
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ root_prefix }}static/css/style.css">
+
+  {% if json_ld %}
+  <script type="application/ld+json">
+{{ json_ld | safe }}
+  </script>
+  {% endif %}
+
+  {% if site.ga_measurement_id %}
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.ga_measurement_id }}');
+  </script>
+  {% endif %}
+
+  {% if site.adsense_client_id %}
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense_client_id }}" crossorigin="anonymous"></script>
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ root_prefix }}index.html" class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">{{ site.name }}</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="{{ root_prefix }}index.html" class="nav-link {% if active_nav == 'home' %}active{% endif %}">Home</a>
+        <a href="{{ root_prefix }}id/index.html" class="nav-link {% if active_nav == 'id' %}active{% endif %}">🇮🇩 Indonesia</a>
+        <a href="{{ root_prefix }}en/index.html" class="nav-link {% if active_nav == 'en' %}active{% endif %}">🌐 English</a>
+        <a href="{{ root_prefix }}about.html" class="nav-link {% if active_nav == 'about' %}active{% endif %}">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrapper">
+          <input type="search" id="global-search" class="search-input" placeholder="{{ 'Cari artikel AI...' if lang == 'id' else 'Search AI articles...' }}" aria-label="Search articles" autocomplete="off">
+          <div id="search-results" class="search-dropdown hidden"></div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-icon">⚡</span>
+          <span class="brand-name">{{ site.name }}</span>
+        </div>
+        <p class="footer-desc">{{ site.tagline_id if lang == 'id' else site.tagline_en }}</p>
+        <p class="footer-note">Powered by AI-assisted research &amp; human editorial review.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>{{ 'Jelajahi' if lang == 'id' else 'Explore' }}</h4>
+        <ul>
+          <li><a href="{{ root_prefix }}id/index.html">Artikel Indonesia (ID)</a></li>
+          <li><a href="{{ root_prefix }}en/index.html">English Articles (EN)</a></li>
+          <li><a href="{{ root_prefix }}rss-id.xml">RSS Feed (ID)</a></li>
+          <li><a href="{{ root_prefix }}rss-en.xml">RSS Feed (EN)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>{{ 'Informasi & Legal' if lang == 'id' else 'Legal & Info' }}</h4>
+        <ul>
+          <li><a href="{{ root_prefix }}about.html">About Us</a></li>
+          <li><a href="{{ root_prefix }}contact.html">Contact</a></li>
+          <li><a href="{{ root_prefix }}privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="{{ root_prefix }}affiliate-disclosure.html">Affiliate Disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; {{ current_year }} {{ site.name }}. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    window.BLOG_ROOT_PREFIX = "{{ root_prefix }}";
+  </script>
+  <script src="{{ root_prefix }}static/js/main.js" defer></script>
+</body>
+</html>

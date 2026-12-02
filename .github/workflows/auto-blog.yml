@@ -1,0 +1,72 @@
+name: Auto-Blog Daily Pipeline
+
+on:
+  schedule:
+    # Jalan otomatis setiap hari pukul 02:00 UTC (09:00 WIB)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      generate_count:
+        description: "Jumlah draft baru yang di-generate"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  generate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate new AI draft (if GEMINI_API_KEY secret is set)
+        if: ${{ secrets.GEMINI_API_KEY != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: python run.py generate --count ${{ github.event.inputs.generate_count || '1' }}
+
+      - name: Auto-publish approved drafts & rebuild static site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://nexaai.pages.dev' }}
+          ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID || '' }}
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID || '' }}
+        run: |
+          python run.py publish
+          python run.py build
+
+      - name: Commit generated drafts & published updates
+        run: |
+          git config user.name "AI Blog Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add content/ config/keywords.json
+          git diff --staged --quiet || git commit -m "chore: daily AI blog update"
+          git push
+
+      - name: Upload static site artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: blog/dist
+
+  deploy:
+    needs: generate-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

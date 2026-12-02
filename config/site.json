@@ -1,0 +1,22 @@
+{
+  "name": "NexaAI",
+  "site_url": "https://nexaai.pages.dev",
+  "hero_title": "Master AI Tools Faster — Honest Reviews, Tutorials & Comparisons",
+  "hero_subtitle": "Panduan praktis, review jujur, dan tutorial AI Tools terbaru dalam Bahasa Indonesia & English untuk meningkatkan produktivitas dan penghasilan Anda.",
+  "tagline_id": "Review jujur, perbandingan, dan tutorial AI Tools terbaru untuk pemula hingga profesional.",
+  "tagline_en": "Honest reviews, side-by-side comparisons, and actionable tutorials for modern AI tools.",
+  "default_lang": "id",
+  "adsense_client_id": "",
+  "ga_measurement_id": "",
+  "contact_email": "planetzoo84@gmail.com",
+  "author": {
+    "name": "Tim Editorial NexaAI",
+    "bio_id": "Tim NexaAI menguji dan mengulas berbagai AI tools setiap minggu agar Anda bisa memilih alat terbaik tanpa buang waktu dan biaya.",
+    "bio_en": "The NexaAI team tests, benchmarks, and reviews modern AI software every week so you can pick the right tools without wasting time or budget."
+  },
+  "social": {
+    "twitter": "@nexaai",
+    "linkedin": "https://linkedin.com",
+    "facebook": "https://facebook.com"
+  }
+}

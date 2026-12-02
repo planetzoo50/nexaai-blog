@@ -1,0 +1,14 @@
+{
+  "posts_per_run": 1,
+  "require_human_approval": true,
+  "min_seo_score_to_publish": 70,
+  "language_rotation": ["id", "en"],
+  "default_publish_time_wib": "09:00",
+  "auto_rebuild_site": true,
+  "generate_social_posts": true,
+  "auto_git_push": false,
+  "social_hashtags": {
+    "id": ["#AITools", "#TeknologiAI", "#BelajarAI", "#Produktivitas", "#CuanDariAI"],
+    "en": ["#AITools", "#ArtificialIntelligence", "#AIProductivity", "#TechReview", "#FutureOfWork"]
+  }
+}
