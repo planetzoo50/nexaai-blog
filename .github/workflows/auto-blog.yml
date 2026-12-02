@@ -37,24 +37,30 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Generate new AI draft (scheduled / manual run when GEMINI_API_KEY is set)
-        if: ${{ github.event_name != 'push' && secrets.GEMINI_API_KEY != '' }}
+      - name: Generate new AI draft (scheduled or manual run)
+        if: github.event_name != 'push'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
-        run: python run.py generate --count ${{ github.event.inputs.generate_count || '1' }}
+          GEN_COUNT: ${{ github.event.inputs.generate_count || '1' }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            python run.py generate --count "$GEN_COUNT"
+          else
+            echo "GEMINI_API_KEY belum diset di GitHub Secrets, lewati langkah generate."
+          fi
 
       - name: Auto-publish approved drafts & rebuild static site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://planetzoo50.github.io/nexaai-blog' }}
-          ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID || '' }}
-          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID || '' }}
+          ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
         run: |
           python run.py publish
           python run.py build
 
       - name: Commit generated drafts & published updates
-        if: ${{ github.event_name != 'push' }}
+        if: github.event_name != 'push'
         run: |
           git config user.name "NexaAI Bot"
           git config user.email "planetzoo84@gmail.com"
