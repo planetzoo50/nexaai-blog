@@ -5,7 +5,11 @@
       "lang": "id",
       "category": "Listicle",
       "intent": "informational",
-      "affiliates": ["canva", "notion", "copyai"],
+      "affiliates": [
+        "canva",
+        "notion",
+        "copyai"
+      ],
       "status": "published",
       "slug": "10-ai-tools-gratis-terbaik-untuk-pemula-2026"
     },
@@ -14,7 +18,10 @@
       "lang": "id",
       "category": "Comparison",
       "intent": "commercial",
-      "affiliates": ["notion", "jasper"],
+      "affiliates": [
+        "notion",
+        "jasper"
+      ],
       "status": "published",
       "slug": "chatgpt-vs-gemini-vs-claude-mana-yang-terbaik-2026"
     },
@@ -23,7 +30,11 @@
       "lang": "id",
       "category": "Monetisasi",
       "intent": "informational",
-      "affiliates": ["hostinger", "canva", "copyai"],
+      "affiliates": [
+        "hostinger",
+        "canva",
+        "copyai"
+      ],
       "status": "published",
       "slug": "cara-menghasilkan-uang-dari-ai-untuk-pemula-modal-kecil"
     },
@@ -32,7 +43,10 @@
       "lang": "id",
       "category": "Tutorial",
       "intent": "informational",
-      "affiliates": ["elevenlabs", "canva"],
+      "affiliates": [
+        "elevenlabs",
+        "canva"
+      ],
       "status": "published",
       "slug": "panduan-lengkap-ai-video-generator-untuk-youtube-faceless"
     },
@@ -41,7 +55,9 @@
       "lang": "id",
       "category": "Review",
       "intent": "commercial",
-      "affiliates": ["canva"],
+      "affiliates": [
+        "canva"
+      ],
       "status": "published",
       "slug": "review-canva-magic-studio-vs-midjourney-desain-konten"
     },
@@ -50,7 +66,10 @@
       "lang": "en",
       "category": "Review",
       "intent": "commercial",
-      "affiliates": ["elevenlabs", "canva"],
+      "affiliates": [
+        "elevenlabs",
+        "canva"
+      ],
       "status": "published",
       "slug": "best-ai-video-generators-2026-honest-comparison"
     },
@@ -59,7 +78,10 @@
       "lang": "en",
       "category": "Comparison",
       "intent": "commercial",
-      "affiliates": ["notion", "jasper"],
+      "affiliates": [
+        "notion",
+        "jasper"
+      ],
       "status": "published",
       "slug": "chatgpt-vs-gemini-vs-claude-which-ai-assistant-wins-2026"
     },
@@ -68,7 +90,11 @@
       "lang": "en",
       "category": "Listicle",
       "intent": "commercial",
-      "affiliates": ["jasper", "copyai", "hostinger"],
+      "affiliates": [
+        "jasper",
+        "copyai",
+        "hostinger"
+      ],
       "status": "published",
       "slug": "best-ai-writing-tools-for-seo-blogs-tested-ranked"
     },
@@ -77,7 +103,10 @@
       "lang": "en",
       "category": "Tutorial",
       "intent": "informational",
-      "affiliates": ["notion", "copyai"],
+      "affiliates": [
+        "notion",
+        "copyai"
+      ],
       "status": "published",
       "slug": "how-to-build-an-automated-ai-workflow-without-coding"
     },
@@ -86,7 +115,10 @@
       "lang": "en",
       "category": "Review",
       "intent": "commercial",
-      "affiliates": ["elevenlabs", "canva"],
+      "affiliates": [
+        "elevenlabs",
+        "canva"
+      ],
       "status": "published",
       "slug": "top-ai-voice-generators-faceless-youtube-channels-2026"
     },
@@ -95,16 +127,22 @@
       "lang": "id",
       "category": "Listicle",
       "intent": "informational",
-      "affiliates": ["canva", "notion"],
-      "status": "pending",
-      "slug": ""
+      "affiliates": [
+        "canva",
+        "notion"
+      ],
+      "status": "draft",
+      "slug": "7-ai-tools-untuk-membuat-presentasi-otomatis-dalam-5-menit"
     },
     {
       "keyword": "Cara Menulis Prompt AI yang Efektif untuk Artikel SEO",
       "lang": "id",
       "category": "Tutorial",
       "intent": "informational",
-      "affiliates": ["jasper", "copyai"],
+      "affiliates": [
+        "jasper",
+        "copyai"
+      ],
       "status": "pending",
       "slug": ""
     },
@@ -113,7 +151,10 @@
       "lang": "en",
       "category": "Comparison",
       "intent": "commercial",
-      "affiliates": ["jasper", "copyai"],
+      "affiliates": [
+        "jasper",
+        "copyai"
+      ],
       "status": "pending",
       "slug": ""
     },
@@ -122,7 +163,11 @@
       "lang": "en",
       "category": "Listicle",
       "intent": "informational",
-      "affiliates": ["notion", "canva", "elevenlabs"],
+      "affiliates": [
+        "notion",
+        "canva",
+        "elevenlabs"
+      ],
       "status": "pending",
       "slug": ""
     },
@@ -131,7 +176,10 @@
       "lang": "en",
       "category": "Comparison",
       "intent": "commercial",
-      "affiliates": ["notion", "hostinger"],
+      "affiliates": [
+        "notion",
+        "hostinger"
+      ],
       "status": "pending",
       "slug": ""
     },
@@ -140,7 +188,9 @@
       "lang": "id",
       "category": "Review",
       "intent": "commercial",
-      "affiliates": ["elevenlabs"],
+      "affiliates": [
+        "elevenlabs"
+      ],
       "status": "pending",
       "slug": ""
     }
