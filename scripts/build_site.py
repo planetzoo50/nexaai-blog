@@ -13,6 +13,7 @@ from markdown_it import MarkdownIt
 from PIL import Image, ImageDraw, ImageFont
 
 from scripts.utils import (
+    BLOG_DIR,
     DIST_DIR,
     STATIC_DIR,
     TEMPLATES_DIR,
@@ -323,6 +324,13 @@ def build_site(verbose: bool = True) -> Dict[str, Any]:
     if STATIC_DIR.exists():
         shutil.copytree(STATIC_DIR, dist_static)
     (dist_static / "images" / "generated").mkdir(parents=True, exist_ok=True)
+
+    # Copy root-level public files (e.g. Google verification HTML, ads.txt, CNAME)
+    public_dir = BLOG_DIR / "public"
+    if public_dir.exists():
+        for pub_file in public_dir.iterdir():
+            if pub_file.is_file():
+                shutil.copy2(pub_file, DIST_DIR / pub_file.name)
 
     # Default OG image
     default_og = dist_static / "images" / "og-default.png"
