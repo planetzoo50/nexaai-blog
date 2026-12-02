@@ -94,13 +94,42 @@ Return ONLY a valid JSON array (no markdown fences, no commentary) where each it
     return added
 
 
+AUTO_TOPICS = [
+    "AI productivity tools for freelancers and creators 2026",
+    "AI video and audio editing tools comparison 2026",
+    "AI coding assistants and no-code app builders 2026",
+    "AI writing, SEO, and marketing automation tools 2026",
+    "Free AI tools for students, teachers, and small business 2026",
+    "AI image design and presentation generators 2026",
+]
+
+
+def ensure_keyword_queue(min_pending: int = 3, refill_count: int = 6) -> List[dict]:
+    """Auto-refill bilingual keywords if pending queue drops below min_pending."""
+    existing_data = load_keywords()
+    all_kws = existing_data.get("keywords", [])
+    pending_count = sum(1 for k in all_kws if k.get("status") == "pending")
+    if pending_count >= min_pending:
+        console.print(f"[green]Antrean keyword masih cukup ({pending_count} pending >= {min_pending}).[/green]")
+        return []
+    topic = AUTO_TOPICS[len(all_kws) % len(AUTO_TOPICS)]
+    console.print(f"[yellow]Antrean keyword menipis ({pending_count} pending). Auto-refill {refill_count} keyword...[/yellow]")
+    return research_keywords(topic=topic, lang="both", count=refill_count)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Riset keyword SEO otomatis menggunakan Gemini API.")
-    parser.add_argument("--topic", required=True, help="Topik induk (contoh: 'AI coding tools', 'AI video generator')")
+    parser.add_argument("--topic", default=None, help="Topik induk (contoh: 'AI coding tools', 'AI video generator')")
     parser.add_argument("--lang", choices=["id", "en", "both"], default="both")
     parser.add_argument("--count", type=int, default=6, help="Jumlah keyword baru yang dicari")
+    parser.add_argument("--if-low", type=int, default=None, help="Auto-refill hanya jika pending < angka ini")
     args = parser.parse_args()
-    research_keywords(topic=args.topic, lang=args.lang, count=args.count)
+    if args.if_low is not None:
+        ensure_keyword_queue(min_pending=args.if_low, refill_count=args.count)
+    elif args.topic:
+        research_keywords(topic=args.topic, lang=args.lang, count=args.count)
+    else:
+        parser.error("Berikan --topic atau --if-low.")
 
 
 if __name__ == "__main__":

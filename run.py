@@ -16,7 +16,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from scripts.article_generator import generate_from_queue, generate_single_article
 from scripts.auto_publish import run_auto_publish
 from scripts.build_site import build_site
-from scripts.keyword_research import research_keywords
+from scripts.keyword_research import ensure_keyword_queue, research_keywords
 from scripts.review_cli import run_review_session
 from scripts.seo_optimizer import run_seo_audit
 from scripts.utils import DIST_DIR, list_all_articles, load_keywords
@@ -118,9 +118,10 @@ def main() -> None:
     p_gen.add_argument("--category", type=str, default="Review")
 
     p_kw = sub.add_parser("keywords", help="Riset keyword baru via Gemini API")
-    p_kw.add_argument("--topic", required=True)
+    p_kw.add_argument("--topic", default=None)
     p_kw.add_argument("--lang", choices=["id", "en", "both"], default="both")
     p_kw.add_argument("--count", type=int, default=6)
+    p_kw.add_argument("--if-low", type=int, default=None)
 
     p_seo = sub.add_parser("seo", help="Audit & optimasi SEO")
     p_seo.add_argument("--fix", action="store_true")
@@ -152,7 +153,12 @@ def main() -> None:
         else:
             generate_from_queue(count=args.count, lang=args.lang)
     elif args.command == "keywords":
-        research_keywords(topic=args.topic, lang=args.lang, count=args.count)
+        if args.if_low is not None:
+            ensure_keyword_queue(min_pending=args.if_low, refill_count=args.count)
+        elif args.topic:
+            research_keywords(topic=args.topic, lang=args.lang, count=args.count)
+        else:
+            parser.error("Berikan --topic atau --if-low.")
     elif args.command == "seo":
         run_seo_audit(fix=args.fix, status_filter=args.status)
     elif args.command == "review":

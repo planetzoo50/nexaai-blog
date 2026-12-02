@@ -1,7 +1,7 @@
 {
   "posts_per_run": 1,
-  "require_human_approval": true,
-  "min_seo_score_to_publish": 70,
+  "require_human_approval": false,
+  "min_seo_score_to_publish": 85,
   "language_rotation": ["id", "en"],
   "default_publish_time_wib": "09:00",
   "auto_rebuild_site": true,

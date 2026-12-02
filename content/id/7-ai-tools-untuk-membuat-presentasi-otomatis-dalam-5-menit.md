@@ -17,7 +17,7 @@ affiliates:
 - notion
 date: '2026-12-03'
 updated_date: '2026-12-03'
-status: draft
+status: published
 ---
 
 Pernahkah Anda merasa frustrasi karena harus menghabiskan waktu berjam-jam hanya untuk merapikan tata letak slide PowerPoint demi rapat esok pagi? Mencari **7 AI tools untuk membuat presentasi otomatis dalam 5 menit** adalah langkah paling tepat untuk menyelamatkan produktivitas Anda. Di tahun 2026, teknologi AI generatif telah berkembang jauh melampaui sekadar teks. Kini, Anda cukup memasukkan ide mentah, dokumen PDF, atau catatan singkat, biarkan sistem cerdas merangkai struktur, desain, hingga visual yang memukau dalam hitungan detik.

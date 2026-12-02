@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       generate_count:
-        description: "Jumlah draft baru yang di-generate"
+        description: "Jumlah artikel baru yang di-generate & auto-publish"
         required: false
         default: "1"
 
@@ -37,7 +37,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Generate new AI draft (scheduled or manual run)
+      - name: Auto-refill keywords & generate new AI article (scheduled or manual run)
         if: github.event_name != 'push'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -45,12 +45,13 @@ jobs:
           GEN_COUNT: ${{ github.event.inputs.generate_count || '1' }}
         run: |
           if [ -n "$GEMINI_API_KEY" ]; then
+            python run.py keywords --if-low 3 --count 6
             python run.py generate --count "$GEN_COUNT"
           else
             echo "GEMINI_API_KEY belum diset di GitHub Secrets, lewati langkah generate."
           fi
 
-      - name: Auto-publish approved drafts & rebuild static site
+      - name: Auto-publish high-SEO articles & rebuild static site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://planetzoo50.github.io/nexaai-blog' }}
           ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
@@ -59,14 +60,14 @@ jobs:
           python run.py publish
           python run.py build
 
-      - name: Commit generated drafts & published updates
+      - name: Commit new published articles & keyword queue
         if: github.event_name != 'push'
         run: |
           git config user.name "NexaAI Bot"
           git config user.email "planetzoo84@gmail.com"
           git add content/ config/keywords.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: daily AI blog update"
+            git commit -m "chore: daily auto-publish AI blog article"
             git push
           fi
 
