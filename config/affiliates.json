@@ -1,8 +1,75 @@
 {
+  "elevenlabs": {
+    "name": "ElevenLabs",
+    "badge": "Best AI Voice",
+    "pricing": "Free / $5/bln",
+    "featured": true,
+    "url": "https://try.elevenlabs.io/299u8w6n4mkz",
+    "summary_id": "Generator suara AI paling realistis untuk YouTube faceless, dubbing multi-bahasa, dan podcast.",
+    "summary_en": "Ultra-realistic AI voice synthesis and dubbing for YouTube channels, podcasts, and videos.",
+    "cta_id": "Coba ElevenLabs →",
+    "cta_en": "Try ElevenLabs →"
+  },
+  "adcreative": {
+    "name": "AdCreative.ai",
+    "badge": "AI Ad & Design",
+    "pricing": "Free Trial / Pro",
+    "featured": true,
+    "url": "https://www.adcreative.ai/",
+    "summary_id": "Generator banner iklan, poster media sosial, dan visual marketing berbasis AI berkonversi tinggi.",
+    "summary_en": "AI-powered ad creative and social banner generator built for high-converting marketing campaigns.",
+    "cta_id": "Coba AdCreative.ai →",
+    "cta_en": "Try AdCreative.ai →"
+  },
+  "descript": {
+    "name": "Descript",
+    "badge": "AI Video Editor",
+    "pricing": "Free / $16/bln",
+    "featured": true,
+    "url": "https://www.descript.com/",
+    "summary_id": "Edit video & podcast semudah edit teks dokumen, lengkap dengan auto-caption dan penghapus filler AI.",
+    "summary_en": "All-in-one AI video and podcast editor — edit footage like a text doc with instant captions and studio sound.",
+    "cta_id": "Coba Descript →",
+    "cta_en": "Try Descript →"
+  },
+  "manychat": {
+    "name": "Manychat",
+    "badge": "AI Chat Automation",
+    "pricing": "Free / $15/bln",
+    "featured": true,
+    "url": "https://manychat.com/",
+    "summary_id": "Otomatisasi balas DM Instagram, WhatsApp, dan Facebook Messenger dengan chatbot AI 24/7.",
+    "summary_en": "Automate Instagram DM, WhatsApp, and Messenger conversations with smart AI chat funnels 24/7.",
+    "cta_id": "Coba Manychat →",
+    "cta_en": "Try Manychat →"
+  },
+  "webflow": {
+    "name": "Webflow",
+    "badge": "No-Code Web Builder",
+    "pricing": "Free / $14/bln",
+    "featured": true,
+    "url": "https://webflow.com/",
+    "summary_id": "Platform pembuat website visual kelas profesional dengan AI builder tanpa perlu coding rumit.",
+    "summary_en": "Visual website builder with AI design tools and fast CMS hosting — launch pro sites without coding.",
+    "cta_id": "Coba Webflow →",
+    "cta_en": "Try Webflow →"
+  },
+  "kit": {
+    "name": "Kit (ConvertKit)",
+    "badge": "Creator Email & AI",
+    "pricing": "Free / $25/bln",
+    "featured": true,
+    "url": "https://kit.com/",
+    "summary_id": "Platform email marketing, newsletter otomatis, dan penjualan produk digital khusus kreator & blogger.",
+    "summary_en": "Email marketing, automated newsletters, and digital product monetization built for creators and bloggers.",
+    "cta_id": "Coba Kit Gratis →",
+    "cta_en": "Try Kit Free →"
+  },
   "jasper": {
     "name": "Jasper AI",
     "badge": "AI Copywriting",
     "pricing": "Mulai $39/bln",
+    "featured": false,
     "url": "https://www.jasper.ai/",
     "summary_id": "AI copywriting kelas marketing untuk tim konten, blog SEO, dan kampanye brand.",
     "summary_en": "Marketing-focused AI writing platform built for SEO teams, blogs, and brand campaigns.",
@@ -13,6 +80,7 @@
     "name": "Copy.ai",
     "badge": "AI Workflows",
     "pricing": "Free Plan / $49/bln",
+    "featured": false,
     "url": "https://www.copy.ai/",
     "summary_id": "Workflow otomatis berbasis AI untuk konten marketing, sales email, dan riset pasar.",
     "summary_en": "GTM AI workflow platform for automated marketing copy, sales outreach, and content ops.",
@@ -23,6 +91,7 @@
     "name": "Canva Pro",
     "badge": "Best AI Design",
     "pricing": "Free / Pro",
+    "featured": false,
     "url": "https://www.canva.com/",
     "summary_id": "Desain grafis & AI Magic Studio untuk thumbnail YouTube, poster, dan konten media sosial.",
     "summary_en": "All-in-one visual design suite with AI Magic Studio for thumbnails, decks, and social posts.",
@@ -33,6 +102,7 @@
     "name": "Notion AI",
     "badge": "Top Productivity",
     "pricing": "Free / Plus",
+    "featured": false,
     "url": "https://www.notion.com/product/ai",
     "summary_id": "Workspace catatan, manajemen proyek, dan asisten AI terintegrasi untuk kreator & tim.",
     "summary_en": "Connected workspace for docs, project wikis, and built-in AI assistance for solo builders and teams.",
@@ -43,20 +113,11 @@
     "name": "Hostinger",
     "badge": "Fast Web Hosting",
     "pricing": "Mulai $2.99/bln",
+    "featured": false,
     "url": "https://www.hostinger.com/",
     "summary_id": "Hosting cepat dan terjangkau dengan AI website builder untuk blog dan proyek online.",
     "summary_en": "Fast, budget-friendly web hosting with built-in AI website builder for creators and blogs.",
     "cta_id": "Lihat Promo Hostinger →",
     "cta_en": "Get Hostinger Deal →"
-  },
-  "elevenlabs": {
-    "name": "ElevenLabs",
-    "badge": "Best AI Voice",
-    "pricing": "Free / $5/bln",
-    "url": "https://try.elevenlabs.io/299u8w6n4mkz",
-    "summary_id": "Generator suara AI paling realistis untuk YouTube faceless, dubbing, dan podcast.",
-    "summary_en": "Ultra-realistic AI voice synthesis and dubbing for YouTube channels, podcasts, and videos.",
-    "cta_id": "Coba ElevenLabs →",
-    "cta_en": "Try ElevenLabs →"
   }
 }

@@ -21,7 +21,8 @@ def research_keywords(topic: str, lang: str = "both", count: int = 8) -> List[di
     """Use Gemini API to generate fresh, low-competition SEO keywords and append to config/keywords.json."""
     client = get_gemini_client()
     model = get_gemini_model()
-    affiliates = list(load_affiliates().keys())
+    all_affs = load_affiliates()
+    affiliates = [k for k, v in all_affs.items() if v.get("featured", True)] or list(all_affs.keys())
     existing_data = load_keywords()
     existing_set = {k["keyword"].strip().lower() for k in existing_data.get("keywords", [])}
 

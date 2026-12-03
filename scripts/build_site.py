@@ -389,6 +389,8 @@ def build_site(verbose: bool = True) -> Dict[str, Any]:
         ensure_ascii=False,
         indent=2,
     )
+    featured_affiliates = {k: v for k, v in affiliates.items() if v.get("featured", True)}
+
     home_html = index_tpl.render(
         site=site,
         lang=site.get("default_lang", "id"),
@@ -403,7 +405,7 @@ def build_site(verbose: bool = True) -> Dict[str, Any]:
         featured_posts=rendered_posts[:6],
         id_posts=id_posts,
         en_posts=en_posts,
-        affiliates=affiliates,
+        affiliates=featured_affiliates,
         current_year=year,
     )
     (DIST_DIR / "index.html").write_text(home_html, encoding="utf-8")
