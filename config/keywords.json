@@ -240,8 +240,8 @@
         "notion",
         "hostinger"
       ],
-      "status": "pending",
-      "slug": ""
+      "status": "published",
+      "slug": "ai-coding-assistants-compared-cursor-vs-windsurf-vs-copilot"
     },
     {
       "keyword": "Rekomendasi AI Voice Over Bahasa Indonesia Paling Natural",
@@ -250,6 +250,70 @@
       "intent": "commercial",
       "affiliates": [
         "elevenlabs"
+      ],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "best programmatic seo tools for automated content scaling 2026",
+      "lang": "en",
+      "category": "Listicle",
+      "intent": "commercial",
+      "affiliates": [],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "cara membuat funnel marketing otomatis dengan ai untuk UMKM",
+      "lang": "id",
+      "category": "Tutorial",
+      "intent": "informational",
+      "affiliates": [
+        "manychat",
+        "kit"
+      ],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "surfer seo vs phrase vs neuronwriter: best ai content optimizer 2026",
+      "lang": "en",
+      "category": "Comparison",
+      "intent": "commercial",
+      "affiliates": [],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "strategi monetisasi blog affiliate menggunakan ai writing assistant 2026",
+      "lang": "id",
+      "category": "Monetisasi",
+      "intent": "commercial",
+      "affiliates": [
+        "kit"
+      ],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "best ai landing page builders for high converting sales funnels 2026",
+      "lang": "en",
+      "category": "Review",
+      "intent": "commercial",
+      "affiliates": [
+        "webflow",
+        "adcreative"
+      ],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "panduan optimasi programmatic seo untuk website bisnis pemula",
+      "lang": "id",
+      "category": "Tutorial",
+      "intent": "informational",
+      "affiliates": [
+        "webflow"
       ],
       "status": "pending",
       "slug": ""
