@@ -304,8 +304,8 @@
         "webflow",
         "adcreative"
       ],
-      "status": "pending",
-      "slug": ""
+      "status": "published",
+      "slug": "best-ai-landing-page-builders-for-sales-funnels-2026"
     },
     {
       "keyword": "panduan optimasi programmatic seo untuk website bisnis pemula",
@@ -314,6 +314,65 @@
       "intent": "informational",
       "affiliates": [
         "webflow"
+      ],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "cara membuat programmatic seo dengan ai untuk scaling konten blog 2026",
+      "lang": "id",
+      "category": "Tutorial",
+      "intent": "informational",
+      "affiliates": [],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "best ai content repurposing tools for blogs and social media 2026",
+      "lang": "en",
+      "category": "Listicle",
+      "intent": "commercial",
+      "affiliates": [],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "workflow automation marketing digital menggunakan ai tools terbaik 2026",
+      "lang": "id",
+      "category": "Tutorial",
+      "intent": "informational",
+      "affiliates": [
+        "manychat",
+        "kit"
+      ],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "jasper ai vs chatgpt for long-form seo writing in 2026",
+      "lang": "en",
+      "category": "Comparison",
+      "intent": "commercial",
+      "affiliates": [],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "strategi internal linking otomatis dengan ai untuk ranking google cepat",
+      "lang": "id",
+      "category": "Tutorial",
+      "intent": "informational",
+      "affiliates": [],
+      "status": "pending",
+      "slug": ""
+    },
+    {
+      "keyword": "best ai copywriting tools for e-commerce product descriptions 2026",
+      "lang": "en",
+      "category": "Listicle",
+      "intent": "commercial",
+      "affiliates": [
+        "adcreative"
       ],
       "status": "pending",
       "slug": ""
